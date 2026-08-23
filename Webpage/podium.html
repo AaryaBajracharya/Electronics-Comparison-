@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spec Arena — Rank the Contenders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#58CC02;
+    --green-dark:#46A302;
+    --blue:#1CB0F6;
+    --blue-dark:#1899D6;
+    --yellow:#FFC800;
+    --yellow-dark:#E6AC00;
+    --red:#FF4B4B;
+    --red-dark:#EA2B2B;
+    --purple:#CE82FF;
+    --purple-dark:#A568CC;
+    --bg:#F7F9FA;
+    --card:#FFFFFF;
+    --border:#E5E5E5;
+    --text:#3C3C3C;
+    --text-light:#777E90;
+    --text-faint:#AFB5C0;
+    --radius-lg:22px;
+    --radius-md:16px;
+    --radius-sm:12px;
+    --font-display:'Baloo 2', sans-serif;
+    --font-body:'Nunito', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:48px 20px 100px;
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    text-align:center;
+    margin-bottom:40px;
+  }
+  .badge-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:#DDF4FF;
+    color:var(--blue-dark);
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:13px;
+    padding:7px 16px;
+    border-radius:100px;
+    margin-bottom:20px;
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(30px,5.5vw,50px);
+    margin:0 0 12px;
+    line-height:1.08;
+    color:var(--text);
+  }
+  h1 .hl{color:var(--green);}
+  .sub{
+    color:var(--text-light);
+    font-size:17px;
+    font-weight:600;
+    max-width:480px;
+    margin:0 auto 30px;
+    line-height:1.5;
+  }
+
+  .search-panel{
+    max-width:600px;
+    margin:0 auto;
+  }
+  .search-row{
+    display:flex;
+    gap:10px;
+    background:var(--card);
+    border:2px solid var(--border);
+    padding:8px 8px 8px 20px;
+    border-radius:100px;
+    transition:border-color .15s ease;
+  }
+  .search-row:focus-within{
+    border-color:var(--blue);
+  }
+  .search-row input{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:var(--text);
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:15px;
+    padding:10px 0;
+  }
+  .search-row input::placeholder{color:var(--text-faint); font-weight:600;}
+
+  .btn{
+    font-family:var(--font-display);
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    font-weight:700;
+    font-size:14px;
+    border:none;
+    cursor:pointer;
+    color:#fff;
+    transition:transform .05s ease, filter .12s ease, opacity .12s ease;
+  }
+  .btn-green{
+    background:var(--green);
+    box-shadow:0 4px 0 var(--green-dark);
+    border-radius:100px;
+    padding:14px 26px;
+  }
+  .btn-green:hover{filter:brightness(1.04);}
+  .btn-green:active{transform:translateY(3px); box-shadow:0 1px 0 var(--green-dark);}
+  .btn-green:disabled{
+    background:#E5E5E5;
+    color:var(--text-faint);
+    box-shadow:0 4px 0 #CFCFCF;
+    cursor:not-allowed;
+  }
+
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-top:18px;
+  }
+  .chip{
+    font-size:13px;
+    font-weight:700;
+    color:var(--text-light);
+    background:var(--card);
+    border:2px solid var(--border);
+    padding:8px 14px;
+    border-radius:100px;
+    cursor:pointer;
+    transition:border-color .15s ease, color .15s ease, transform .1s ease;
+  }
+  .chip:hover{border-color:var(--blue); color:var(--blue-dark); transform:translateY(-1px);}
+
+  .status{
+    max-width:600px;
+    margin:22px auto 0;
+    text-align:center;
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:14px;
+    color:var(--text-light);
+  }
+  .status.error{color:var(--red);}
+  .status.hidden{display:none;}
+
+  /* ---------- PODIUM ---------- */
+  section.podium-section{margin-top:56px;}
+  .section-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:22px;
+    text-align:center;
+    margin-bottom:6px;
+  }
+  .interpretation{
+    font-size:14px;
+    font-weight:600;
+    color:var(--text-light);
+    text-align:center;
+    margin:0 0 34px;
+    line-height:1.5;
+  }
+  .interpretation strong{color:var(--text); font-weight:800;}
+
+  .podium{
+    display:flex;
+    align-items:end;
+    justify-content:center;
+    gap:16px;
+    padding-top:10px;
+  }
+
+  .pod-card{
+    width:200px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .pod-tile{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    background:var(--card);
+    border:2px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:20px 16px;
+    width:100%;
+    box-shadow:0 4px 0 var(--border);
+    transition:transform .15s ease, box-shadow .15s ease;
+    text-align:center;
+  }
+  .pod-card:hover .pod-tile{transform:translateY(-4px);}
+
+  .rank-1 .pod-tile{border-color:#FFE49A; box-shadow:0 5px 0 #FFE49A;}
+  .rank-2 .pod-tile{border-color:#E3E6EA; box-shadow:0 5px 0 #E3E6EA;}
+  .rank-3 .pod-tile{border-color:#F3D2B8; box-shadow:0 5px 0 #F3D2B8;}
+
+  .crown{font-size:26px; margin-bottom:4px; display:block;}
+
+  .logo-badge{
+    width:64px;height:64px;
+    border-radius:50%;
+    background:#F1F3F5;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    margin-bottom:12px;
+    border:4px solid #F1F3F5;
+  }
+  .rank-1 .logo-badge{border-color:var(--yellow);}
+  .rank-2 .logo-badge{border-color:#C9CEDA;}
+  .rank-3 .logo-badge{border-color:var(--bronze,#E5A874);}
+  .logo-badge img{width:65%;height:65%;object-fit:contain;}
+  .logo-badge .fallback{
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:700;
+    color:var(--text-light);
+  }
+
+  .pod-name{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:16px;
+    margin:0 0 2px;
+    line-height:1.2;
+  }
+  .pod-brand{
+    font-size:12px;
+    font-weight:700;
+    color:var(--text-faint);
+    margin-bottom:8px;
+  }
+  .pod-tagline{
+    font-size:13px;
+    font-weight:600;
+    color:var(--text-light);
+    line-height:1.4;
+    margin-bottom:12px;
+    min-height:34px;
+  }
+  .pod-price{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:700;
+    color:var(--text);
+    margin-bottom:8px;
+  }
+  .score-bar-wrap{
+    width:100%;
+    background:#EDEFF2;
+    border-radius:100px;
+    height:8px;
+    overflow:hidden;
+    margin-bottom:6px;
+  }
+  .score-bar-fill{
+    height:100%;
+    border-radius:100px;
+    background:var(--green);
+  }
+  .pod-score-label{
+    font-family:var(--font-body);
+    font-size:11px;
+    font-weight:800;
+    color:var(--text-faint);
+    letter-spacing:0.03em;
+  }
+
+  .rank-plate{
+    margin-top:10px;
+    width:44px;height:44px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:18px;
+    color:#fff;
+  }
+  .rank-1{order:2;}
+  .rank-2{order:1;}
+  .rank-3{order:3;}
+  .rank-1 .rank-plate{background:var(--yellow); box-shadow:0 3px 0 var(--yellow-dark);}
+  .rank-2 .rank-plate{background:#B7BFCB; box-shadow:0 3px 0 #939CAA;}
+  .rank-3 .rank-plate{background:#E5A874; box-shadow:0 3px 0 #C9814D;}
+
+  .rank-1 .pod-tile{margin-bottom:0;}
+  .rank-1{transform:translateY(-14px);}
+
+  /* ---------- LEADERBOARD ---------- */
+  section.board-section{margin-top:56px;}
+
+  .board{
+    background:var(--card);
+    border:2px solid var(--border);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+  }
+  .board-row{
+    display:grid;
+    grid-template-columns:36px 44px 1.7fr 90px 1.3fr 70px;
+    gap:14px;
+    align-items:center;
+    padding:14px 20px;
+    border-bottom:2px solid var(--bg);
+    transition:background .12s ease;
+  }
+  .board-row:last-child{border-bottom:none;}
+  .board-row.head{
+    font-family:var(--font-body);
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--text-faint);
+    padding-top:14px;
+    padding-bottom:14px;
+  }
+  a.board-row:hover{background:#F7FBFF;}
+
+  .b-rank{
+    font-family:var(--font-display);
+    font-weight:700;
+    color:var(--text-faint);
+    font-size:15px;
+  }
+  .b-logo{
+    width:36px;height:36px;
+    border-radius:50%;
+    background:#F1F3F5;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .b-logo img{width:65%;height:65%;object-fit:contain;}
+  .b-logo .fallback{font-family:var(--font-display); font-weight:700; font-size:13px; color:var(--text-light);}
+
+  .b-name{font-size:14px; font-weight:800; line-height:1.3;}
+  .b-brand{font-size:12px; color:var(--text-faint); font-weight:700;}
+  .b-price{font-family:var(--font-display); font-size:14px; font-weight:700; color:var(--text);}
+  .b-tagline{font-size:13px; font-weight:600; color:var(--text-light); line-height:1.35;}
+
+  .b-score-pill{
+    justify-self:end;
+    font-family:var(--font-display);
+    font-size:12px;
+    font-weight:700;
+    color:var(--green-dark);
+    background:#EAFBDB;
+    padding:5px 10px;
+    border-radius:100px;
+  }
+
+  @media (max-width: 680px){
+    .podium{flex-direction:column-reverse; align-items:center; gap:14px;}
+    .pod-card{width:100%; max-width:280px;}
+    .rank-1, .rank-2, .rank-3{order:0; transform:none;}
+    .board-row{grid-template-columns:26px 34px 1fr 70px;}
+    .b-tagline, .b-score-pill{display:none;}
+  }
+
+  footer.note{
+    text-align:center;
+    color:var(--text-faint);
+    font-size:12px;
+    font-weight:600;
+    margin-top:48px;
+    line-height:1.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badge-pill">🏆 Spec Arena</div>
+    <h1>Describe it vaguely.<br>We'll find your <span class="hl">winner</span>.</h1>
+    <p class="sub">Type roughly what you're after — no model numbers needed. We'll rank the field and crown the top 3.</p>
+
+    <div class="search-panel">
+      <div class="search-row">
+        <input id="queryInput" type="text" placeholder="e.g. wireless earbuds for the gym under $100" autocomplete="off">
+        <button id="searchBtn" class="btn btn-green">Find winners</button>
+      </div>
+      <div class="chips">
+        <span class="chip" data-q="a lightweight laptop for college that won't die by 3pm">💻 laptop for college</span>
+        <span class="chip" data-q="a compact camera for travel, easy to use">📸 travel camera</span>
+        <span class="chip" data-q="a office chair for a bad back, not too pricey">🪑 chair, bad back</span>
+        <span class="chip" data-q="noise cancelling headphones for flights">🎧 headphones for flights</span>
+      </div>
+      <div id="status" class="status hidden"></div>
+    </div>
+  </header>
+
+  <section class="podium-section">
+    <div class="section-title" id="podiumTitle">The Podium 🎉</div>
+    <p id="interpretation" class="interpretation">Sample field — search above to see your own winners.</p>
+    <div id="podium" class="podium"></div>
+  </section>
+
+  <section id="boardSection" class="board-section">
+    <div class="section-title">Full Leaderboard 📋</div>
+    <div id="board" class="board" style="margin-top:20px;"></div>
+  </section>
+
+  <footer class="note">
+    Rankings and prices are pulled live and can shift — always check the site before buying.<br>
+    Tiles show each brand's logo (not a product photo) since this runs with no image backend. Tap any tile to go straight to the real page.
+  </footer>
+
+</div>
+
+<script>
+const queryInput = document.getElementById('queryInput');
+const searchBtn = document.getElementById('searchBtn');
+const statusEl = document.getElementById('status');
+const podiumEl = document.getElementById('podium');
+const podiumTitle = document.getElementById('podiumTitle');
+const boardSection = document.getElementById('boardSection');
+const boardEl = document.getElementById('board');
+const interpretationEl = document.getElementById('interpretation');
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    queryInput.value = chip.dataset.q;
+    runSearch();
+  });
+});
+
+searchBtn.addEventListener('click', runSearch);
+queryInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') runSearch();
+});
+
+function setStatus(msg, isError){
+  statusEl.textContent = msg;
+  statusEl.classList.remove('hidden');
+  statusEl.classList.toggle('error', !!isError);
+}
+function clearStatus(){
+  statusEl.classList.add('hidden');
+  statusEl.textContent = '';
+}
+
+function faviconLogo(domain){
+  return `https://logo.clearbit.com/${domain}`;
+}
+
+function logoBadgeHTML(domain, name, size){
+  const initial = (name || domain || '?').trim().charAt(0).toUpperCase();
+  const cls = size === 'small' ? 'b-logo' : 'logo-badge';
+  const fallbackSize = size === 'small' ? '13px' : '22px';
+  return `
+    <div class="${cls}">
+      <img src="${faviconLogo(domain)}" alt=""
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <span class="fallback" style="display:none; font-size:${fallbackSize};">${initial}</span>
+    </div>`;
+}
+
+const DEFAULT_DATA = {
+  interpretation: "A solid, well-rounded everyday pick — sample field, search above for your own.",
+  products: [
+    { name: "AirPods Pro 2", brand: "Apple", price: "$249", url: "https://www.apple.com/airpods-pro/", domain: "apple.com", tagline: "Best all-round noise cancelling earbuds", score: 96 },
+    { name: "WH-1000XM5", brand: "Sony", price: "$399", url: "https://www.sony.com/", domain: "sony.com", tagline: "Class-leading over-ear noise cancelling", score: 93 },
+    { name: "QuietComfort Ultra", brand: "Bose", price: "$429", url: "https://www.bose.com/", domain: "bose.com", tagline: "Plushest comfort for long flights", score: 90 },
+    { name: "Galaxy Buds3 Pro", brand: "Samsung", price: "$249", url: "https://www.samsung.com/", domain: "samsung.com", tagline: "Great pick if you're on Android", score: 87 },
+    { name: "Nothing Ear", brand: "Nothing", price: "$149", url: "https://nothing.tech/", domain: "nothing.tech", tagline: "Standout design, surprisingly good sound", score: 84 },
+    { name: "Soundcore Space One", brand: "Anker", price: "$99", url: "https://www.soundcore.com/", domain: "soundcore.com", tagline: "Best budget noise cancelling headphones", score: 81 },
+    { name: "Beats Fit Pro", brand: "Beats", price: "$199", url: "https://www.beats.com/", domain: "beats.com", tagline: "Secure fit, great for workouts", score: 79 },
+    { name: "LinkBuds S", brand: "Sony", price: "$179", url: "https://www.sony.com/", domain: "sony.com", tagline: "Tiny, light, easy all-day wear", score: 76 }
+  ]
+};
+
+async function runSearch(){
+  const query = queryInput.value.trim();
+  if (!query){
+    setStatus('Type roughly what you want first! 👀', true);
+    return;
+  }
+
+  searchBtn.disabled = true;
+  searchBtn.textContent = 'Judging…';
+  setStatus('Searching the field and scoring contenders…');
+
+  try{
+    const data = await fetchRankings(query);
+    renderResults(data);
+    clearStatus();
+  }catch(err){
+    console.error(err);
+    setStatus("Couldn't reach the judges — check your connection and try again.", true);
+  }finally{
+    searchBtn.disabled = false;
+    searchBtn.textContent = 'Find winners';
+  }
+}
+
+async function fetchRankings(query){
+  const systemPrompt = `You are a product research judge. Given a vague, informal product request, use web search to find real, currently available products that fit well.
+
+Return ONLY raw JSON. No markdown fences, no commentary before or after. Match exactly this shape:
+
+{"interpretation":"one short sentence restating what you think they're shopping for","products":[{"name":"...","brand":"...","price":"$XX or a short range","url":"https://real-page-you-found","domain":"bare-domain.com","tagline":"under 9 words on why it ranks here","score":0-100}]}
+
+Rules:
+- Include exactly 8 products, sorted by score descending (best first).
+- Use real products and real URLs found via search (a retailer or brand product page), not invented ones.
+- "domain" must be the bare root domain of "url" (e.g. "apple.com"), used only for a logo lookup.
+- Keep every tagline under 9 words.
+- Output nothing but the JSON object.`;
+
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-6",
+      max_tokens: 1000,
+      system: systemPrompt,
+      messages: [
+        { role: "user", content: `Vague request: "${query}"` }
+      ],
+      tools: [
+        { type: "web_search_20250305", name: "web_search" }
+      ]
+    })
+  });
+
+  if (!response.ok){
+    throw new Error('API request failed: ' + response.status);
+  }
+
+  const json = await response.json();
+  const text = (json.content || [])
+    .filter(block => block.type === 'text')
+    .map(block => block.text)
+    .join('\n')
+    .trim();
+
+  const cleaned = text.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace === -1 || lastBrace === -1){
+    throw new Error('No JSON found in response');
+  }
+  const parsed = JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+  if (!parsed.products || parsed.products.length < 3){
+    throw new Error('Not enough products returned');
+  }
+  return parsed;
+}
+
+function renderResults(data){
+  const products = data.products;
+  const top3 = products.slice(0, 3);
+  const rest = products.slice(3);
+
+  if (data.interpretation){
+    interpretationEl.innerHTML = `Reading this as: <strong>${escapeHTML(data.interpretation)}</strong>`;
+  }
+
+  podiumEl.innerHTML = top3.map((p, i) => podiumCardHTML(p, i + 1)).join('');
+
+  if (rest.length){
+    boardEl.innerHTML = boardHeadHTML() + rest.map((p, i) => boardRowHTML(p, i + 4)).join('');
+  }
+}
+
+renderResults(DEFAULT_DATA);
+
+function podiumCardHTML(p, rank){
+  const crown = rank === 1 ? '👑' : rank === 2 ? '🥈' : '🥉';
+  const score = Math.max(0, Math.min(100, Math.round(p.score || 0)));
+  return `
+    <div class="pod-card rank-${rank}">
+      <a class="pod-tile" href="${escapeAttr(p.url)}" target="_blank" rel="noopener">
+        <span class="crown">${crown}</span>
+        ${logoBadgeHTML(p.domain, p.name, 'large')}
+        <div class="pod-name">${escapeHTML(p.name)}</div>
+        <div class="pod-brand">${escapeHTML(p.brand || '')}</div>
+        <div class="pod-tagline">${escapeHTML(p.tagline || '')}</div>
+        <div class="pod-price">${escapeHTML(p.price || '')}</div>
+        <div class="score-bar-wrap"><div class="score-bar-fill" style="width:${score}%;"></div></div>
+        <div class="pod-score-label">SCORE ${score}</div>
+      </a>
+      <div class="rank-plate">${rank}</div>
+    </div>`;
+}
+
+function boardHeadHTML(){
+  return `
+    <div class="board-row head">
+      <div>#</div><div></div><div>Product</div><div>Price</div><div>Why</div><div style="justify-self:end;">Score</div>
+    </div>`;
+}
+
+function boardRowHTML(p, rank){
+  const score = Math.max(0, Math.min(100, Math.round(p.score || 0)));
+  return `
+    <a class="board-row" href="${escapeAttr(p.url)}" target="_blank" rel="noopener">
+      <div class="b-rank">${rank}</div>
+      ${logoBadgeHTML(p.domain, p.name, 'small')}
+      <div><div class="b-name">${escapeHTML(p.name)}</div><div class="b-brand">${escapeHTML(p.brand || '')}</div></div>
+      <div class="b-price">${escapeHTML(p.price || '')}</div>
+      <div class="b-tagline">${escapeHTML(p.tagline || '')}</div>
+      <div class="b-score-pill">${score}</div>
+    </a>`;
+}
+
+function escapeHTML(str){
+  const div = document.createElement('div');
+  div.textContent = str == null ? '' : String(str);
+  return div.innerHTML;
+}
+function escapeAttr(str){
+  return (str || '#').replace(/"/g, '&quot;');
+}
+</script>
+
+</body>
+</html>

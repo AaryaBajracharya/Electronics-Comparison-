@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spec Arena — Rank the Contenders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badge-pill">🏆 Spec Arena</div>
+    <h1>Describe it vaguely.<br>We'll find your <span class="hl">winner</span>.</h1>
+    <p class="sub">Type roughly what you're after — no model numbers needed. We'll rank the field and crown the top 3.</p>
+
+    <div class="search-panel">
+      <div class="search-row">
+        <input id="queryInput" type="text" placeholder="e.g. wireless earbuds for the gym under $100" autocomplete="off">
+        <button id="searchBtn" class="btn btn-green">Find winners</button>
+      </div>
+      <div class="chips">
+        <span class="chip" data-q="a lightweight laptop for college that won't die by 3pm">💻 laptop for college</span>
+        <span class="chip" data-q="a compact camera for travel, easy to use">📸 travel camera</span>
+        <span class="chip" data-q="a office chair for a bad back, not too pricey">🪑 chair, bad back</span>
+        <span class="chip" data-q="noise cancelling headphones for flights">🎧 headphones for flights</span>
+      </div>
+      <div id="status" class="status hidden"></div>
+    </div>
+  </header>
+
+  <section class="podium-section">
+    <div class="section-title" id="podiumTitle">The Podium 🎉</div>
+    <p id="interpretation" class="interpretation">Sample field — search above to see your own winners.</p>
+    <div id="podium" class="podium"></div>
+  </section>
+
+  <section id="boardSection" class="board-section">
+    <div class="section-title">Full Leaderboard 📋</div>
+    <div id="board" class="board" style="margin-top:20px;"></div>
+  </section>
+
+  <footer class="note">
+    Rankings and prices are pulled live and can shift — always check the site before buying.<br>
+    Tiles show each brand's logo (not a product photo) since this runs with no image backend. Tap any tile to go straight to the real page.
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

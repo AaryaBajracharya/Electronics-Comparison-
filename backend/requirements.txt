@@ -1,3 +1,7 @@
 selenium
 beautifulsoup4
 requests
+python-dotenv
+pydantic
+fastapi
+uvicorn

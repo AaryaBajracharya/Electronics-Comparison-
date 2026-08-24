@@ -8,4 +8,3 @@ schema = {"id", "url", "image", "specification"}
 
 def scrapeSpecification():
     pass
-

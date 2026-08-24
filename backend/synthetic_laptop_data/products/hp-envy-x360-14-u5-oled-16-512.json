@@ -1,0 +1,19 @@
+{
+  "id": "hp-envy-x360-14-u5-oled-16-512",
+  "brand": "HP",
+  "model": "Envy x360 14",
+  "category": "creator",
+  "price_npr": 204999,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Glacier Silver", "color_families": ["silver"] },
+  "processor": { "brand": "Intel", "family": "Core Ultra", "tier": 5, "model": "Core Ultra 5 125U" },
+  "graphics": { "type": "integrated", "brand": "Intel", "model": "Arc Graphics", "configured_performance_score": 29 },
+  "memory": { "installed_gb": 16, "type": "LPDDR5", "upgradeable": false },
+  "storage": { "total_gb": 512, "type": "NVMe SSD" },
+  "display": { "size_inches": 14, "panel_type": "OLED", "resolution": "2880x1800", "refresh_rate_hz": 120, "dci_p3_percent": 100 },
+  "battery": { "capacity_wh": 59, "measured_runtime_minutes": 720 },
+  "design": { "weight_kg": 1.39, "form_factor": "convertible" },
+  "ports": { "usb_a": 2, "usb_c": 2, "thunderbolt": true },
+  "features": ["touchscreen", "stylus support", "Windows Hello IR"]
+}

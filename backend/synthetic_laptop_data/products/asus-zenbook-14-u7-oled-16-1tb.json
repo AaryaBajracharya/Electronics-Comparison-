@@ -1,0 +1,19 @@
+{
+  "id": "asus-zenbook-14-u7-oled-16-1tb",
+  "brand": "ASUS",
+  "model": "Zenbook 14 OLED",
+  "category": "thin-and-light",
+  "price_npr": 188500,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Ponder Blue", "color_families": ["blue"] },
+  "processor": { "brand": "Intel", "family": "Core Ultra", "tier": 7, "model": "Core Ultra 7 155H", "cores": 16, "threads": 22 },
+  "graphics": { "type": "integrated", "brand": "Intel", "model": "Arc Graphics", "configured_performance_score": 37 },
+  "memory": { "installed_gb": 16, "type": "LPDDR5X", "upgradeable": false },
+  "storage": { "total_gb": 1000, "type": "NVMe SSD" },
+  "display": { "size_inches": 14, "panel_type": "OLED", "resolution": "2880x1800", "refresh_rate_hz": 120, "brightness_nits": 500, "dci_p3_percent": 100 },
+  "battery": { "capacity_wh": 75, "measured_runtime_minutes": 760 },
+  "design": { "weight_kg": 1.28, "chassis_material": "aluminum" },
+  "ports": { "usb_a": 1, "usb_c": 2, "thunderbolt": true, "usb_c_power_delivery": true, "hdmi": "2.1" },
+  "features": ["Windows Hello IR", "high color accuracy"]
+}

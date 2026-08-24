@@ -1,0 +1,20 @@
+{
+  "id": "lenovo-loq-15-r7-4050-16-512",
+  "parent_model_id": "lenovo-loq-15",
+  "brand": "Lenovo",
+  "model": "LOQ 15",
+  "category": "gaming",
+  "price_npr": 177999,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Luna Grey", "color_families": ["gray"] },
+  "processor": { "brand": "AMD", "family": "Ryzen", "tier": 7, "model": "Ryzen 7 8845HS", "cores": 8, "threads": 16, "single_core_score": 89, "multi_core_score": 86 },
+  "graphics": { "type": "dedicated", "brand": "NVIDIA", "model": "GeForce RTX 4050 Laptop GPU", "vram_gb": 6, "tgp_w": 95, "configured_performance_score": 68 },
+  "memory": { "installed_gb": 16, "type": "DDR5", "speed_mts": 5600, "installed_modules": 1, "total_slots": 2, "upgradeable": true },
+  "storage": { "total_gb": 512, "type": "NVMe SSD", "total_slots": 2, "upgradeable": true },
+  "display": { "size_inches": 15.6, "panel_type": "IPS", "resolution": "1920x1080", "refresh_rate_hz": 144, "brightness_nits": 300, "srgb_percent": 100 },
+  "battery": { "capacity_wh": 60 },
+  "design": { "weight_kg": 2.38 },
+  "ports": { "usb_a": 3, "usb_c": 1, "usb_c_power_delivery": true, "usb_c_display_output": true, "hdmi": "2.1", "ethernet": true },
+  "features": ["MUX switch", "white backlit keyboard", "camera privacy shutter"]
+}

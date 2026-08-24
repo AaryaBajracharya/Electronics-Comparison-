@@ -1,0 +1,18 @@
+{
+  "id": "acer-aspire-15-i5-3050-8-512",
+  "brand": "Acer",
+  "model": "Aspire 15",
+  "category": "gaming",
+  "price_npr": 145999,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Steel Gray", "color_families": ["gray"] },
+  "processor": { "brand": "Intel", "family": "Core", "tier": 5, "model": "Core i5-13420H", "cores": 8, "threads": 12 },
+  "graphics": { "type": "dedicated", "brand": "NVIDIA", "model": "GeForce RTX 3050 Laptop GPU", "vram_gb": 6, "configured_performance_score": 51 },
+  "memory": { "installed_gb": 8, "type": "DDR5", "installed_modules": 1, "total_slots": 2, "upgradeable": true },
+  "storage": { "total_gb": 512, "type": "NVMe SSD", "upgradeable": true },
+  "display": { "size_inches": 15.6, "panel_type": "IPS", "resolution": "1920x1080", "refresh_rate_hz": 144, "brightness_nits": 250 },
+  "battery": { "capacity_wh": 50 },
+  "design": { "weight_kg": 2.1 },
+  "features": ["backlit keyboard"]
+}

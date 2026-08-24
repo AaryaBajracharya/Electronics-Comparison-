@@ -1,0 +1,19 @@
+{
+  "id": "hp-victus-15-r5-4050-16-512",
+  "parent_model_id": "hp-victus-15",
+  "brand": "HP",
+  "model": "Victus 15",
+  "category": "gaming",
+  "price_npr": 159999,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Mica Silver", "color_families": ["silver"] },
+  "processor": { "brand": "AMD", "family": "Ryzen", "tier": 5, "model": "Ryzen 5 8645HS", "cores": 6, "threads": 12, "single_core_score": 80, "multi_core_score": 74 },
+  "graphics": { "type": "dedicated", "brand": "NVIDIA", "model": "GeForce RTX 4050 Laptop GPU", "vram_gb": 6, "tgp_w": 75, "configured_performance_score": 63 },
+  "memory": { "installed_gb": 16, "type": "DDR5", "speed_mts": 5600, "installed_modules": 2, "total_slots": 2, "upgradeable": true },
+  "storage": { "total_gb": 512, "type": "NVMe SSD" },
+  "display": { "size_inches": 15.6, "panel_type": "IPS", "resolution": "1920x1080", "refresh_rate_hz": 144 },
+  "battery": { "capacity_wh": 52.5, "measured_runtime_minutes": 330 },
+  "ports": { "usb_a": 2, "usb_c": 1, "usb_c_display_output": true, "hdmi": "2.1", "ethernet": true },
+  "warranty": { "duration_months": 12, "type": "retailer" }
+}

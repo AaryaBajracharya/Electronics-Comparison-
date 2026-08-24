@@ -1,0 +1,19 @@
+{
+  "id": "msi-katana-15-i7-4060-16-1tb",
+  "brand": "MSI",
+  "model": "Katana 15",
+  "category": "gaming",
+  "price_npr": 184999,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Black", "color_families": ["black"] },
+  "processor": { "brand": "Intel", "family": "Core", "tier": 7, "model": "Core i7-13620H", "cores": 10, "threads": 16, "single_core_score": 84, "multi_core_score": 82 },
+  "graphics": { "type": "dedicated", "brand": "NVIDIA", "model": "GeForce RTX 4060 Laptop GPU", "vram_gb": 8, "tgp_w": 105, "configured_performance_score": 80 },
+  "memory": { "installed_gb": 16, "type": "DDR5", "speed_mts": 5200, "total_slots": 2, "upgradeable": true },
+  "storage": { "total_gb": 1000, "type": "NVMe SSD", "total_slots": 2, "upgradeable": true },
+  "display": { "size_inches": 15.6, "panel_type": "IPS", "resolution": "1920x1080", "refresh_rate_hz": 144, "brightness_nits": 250 },
+  "battery": { "capacity_wh": 53.5, "measured_runtime_minutes": 260 },
+  "design": { "weight_kg": 2.25 },
+  "ports": { "usb_a": 3, "usb_c": 1, "usb_c_power_delivery": false, "hdmi": "2.1", "ethernet": true },
+  "features": ["4-zone RGB keyboard"]
+}

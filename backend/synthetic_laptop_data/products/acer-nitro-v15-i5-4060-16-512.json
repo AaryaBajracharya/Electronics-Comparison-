@@ -1,0 +1,20 @@
+{
+  "id": "acer-nitro-v15-i5-4060-16-512",
+  "parent_model_id": "acer-nitro-v15",
+  "brand": "Acer",
+  "model": "Nitro V 15",
+  "category": "gaming",
+  "price_npr": 183500,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1537498425277-c283d32ef9db?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Obsidian Black", "color_families": ["black"] },
+  "processor": { "brand": "Intel", "family": "Core", "tier": 5, "model": "Core i5-13500H", "cores": 12, "threads": 16 },
+  "graphics": { "type": "dedicated", "brand": "NVIDIA", "model": "GeForce RTX 4060 Laptop GPU", "vram_gb": 8, "tgp_w": 75, "configured_performance_score": 73 },
+  "memory": { "installed_gb": 16, "type": "DDR5", "installed_modules": 2, "total_slots": 2, "upgradeable": true },
+  "storage": { "total_gb": 512, "type": "NVMe SSD", "upgradeable": true },
+  "display": { "size_inches": 15.6, "panel_type": "IPS", "resolution": "1920x1080", "refresh_rate_hz": 144, "brightness_nits": 250 },
+  "battery": { "capacity_wh": 57 },
+  "design": { "weight_kg": 2.11 },
+  "ports": { "usb_a": 3, "usb_c": 1, "usb_c_display_output": true, "hdmi": "2.1", "ethernet": true },
+  "features": ["MUX switch", "RGB keyboard"]
+}

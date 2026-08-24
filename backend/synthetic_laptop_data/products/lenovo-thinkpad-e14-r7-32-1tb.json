@@ -1,0 +1,20 @@
+{
+  "id": "lenovo-thinkpad-e14-r7-32-1tb",
+  "brand": "Lenovo",
+  "model": "ThinkPad E14 Gen 6",
+  "category": "business",
+  "price_npr": 196999,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1589561084283-930aa7b1ce50?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Graphite Black", "color_families": ["black"] },
+  "processor": { "brand": "AMD", "family": "Ryzen", "tier": 7, "model": "Ryzen 7 7735U", "cores": 8, "threads": 16 },
+  "graphics": { "type": "integrated", "brand": "AMD", "model": "Radeon 680M", "configured_performance_score": 31 },
+  "memory": { "installed_gb": 32, "type": "DDR5", "layout": "16GB soldered + 16GB SODIMM", "total_slots": 1, "upgradeable": true },
+  "storage": { "total_gb": 1000, "type": "NVMe SSD", "total_slots": 2, "upgradeable": true },
+  "display": { "size_inches": 14, "panel_type": "IPS", "resolution": "1920x1200", "refresh_rate_hz": 60, "brightness_nits": 400, "srgb_percent": 100 },
+  "battery": { "capacity_wh": 57, "measured_runtime_minutes": 640 },
+  "design": { "weight_kg": 1.44 },
+  "ports": { "usb_a": 2, "usb_c": 2, "usb_c_power_delivery": true, "ethernet": true, "hdmi": "2.1" },
+  "features": ["fingerprint reader", "privacy shutter", "MIL-STD tested chassis"],
+  "warranty": { "duration_months": 36, "type": "international" }
+}

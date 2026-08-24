@@ -1,0 +1,20 @@
+{
+  "id": "asus-tuf-a15-r7-4050-16-512",
+  "parent_model_id": "asus-tuf-a15",
+  "brand": "ASUS",
+  "model": "TUF Gaming A15",
+  "category": "gaming",
+  "price_npr": 174500,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Mecha Gray", "color_families": ["gray"] },
+  "processor": { "brand": "AMD", "family": "Ryzen", "tier": 7, "model": "Ryzen 7 7735HS", "cores": 8, "threads": 16, "single_core_score": 78, "multi_core_score": 80 },
+  "graphics": { "type": "dedicated", "brand": "NVIDIA", "model": "GeForce RTX 4050 Laptop GPU", "vram_gb": 6, "tgp_w": 65, "configured_performance_score": 61 },
+  "memory": { "installed_gb": 16, "type": "DDR5", "speed_mts": 4800, "installed_modules": 2, "total_slots": 2, "upgradeable": true },
+  "storage": { "total_gb": 512, "type": "NVMe SSD", "total_slots": 2, "upgradeable": true },
+  "display": { "size_inches": 15.6, "panel_type": "IPS", "resolution": "1920x1080", "refresh_rate_hz": 144, "brightness_nits": 250 },
+  "battery": { "capacity_wh": 90, "measured_runtime_minutes": 520 },
+  "design": { "weight_kg": 2.2 },
+  "ports": { "usb_a": 2, "usb_c": 2, "usb_c_power_delivery": false, "hdmi": "2.0", "ethernet": true },
+  "features": ["MUX switch", "RGB keyboard", "MIL-STD tested chassis"]
+}

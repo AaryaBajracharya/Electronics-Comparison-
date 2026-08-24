@@ -1,0 +1,19 @@
+{
+  "id": "asus-zephyrus-g14-r9-4060-32-1tb",
+  "brand": "ASUS",
+  "model": "ROG Zephyrus G14",
+  "category": "creator",
+  "price_npr": 209999,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Glacier White", "color_families": ["white"] },
+  "processor": { "brand": "AMD", "family": "Ryzen", "tier": 9, "model": "Ryzen 9 7940HS", "cores": 8, "threads": 16, "single_core_score": 90, "multi_core_score": 88 },
+  "graphics": { "type": "dedicated", "brand": "NVIDIA", "model": "GeForce RTX 4060 Laptop GPU", "vram_gb": 8, "tgp_w": 90, "configured_performance_score": 77 },
+  "memory": { "installed_gb": 32, "type": "DDR5", "layout": "16GB soldered + 16GB SODIMM", "upgradeable": true },
+  "storage": { "total_gb": 1000, "type": "NVMe SSD" },
+  "display": { "size_inches": 14, "panel_type": "IPS", "resolution": "2560x1600", "refresh_rate_hz": 165, "brightness_nits": 500, "dci_p3_percent": 100 },
+  "battery": { "capacity_wh": 76, "measured_runtime_minutes": 540 },
+  "design": { "weight_kg": 1.72, "chassis_material": "magnesium alloy" },
+  "ports": { "usb_a": 2, "usb_c": 2, "usb_c_power_delivery": true, "hdmi": "2.1" },
+  "features": ["MUX switch", "high color accuracy", "white backlit keyboard"]
+}

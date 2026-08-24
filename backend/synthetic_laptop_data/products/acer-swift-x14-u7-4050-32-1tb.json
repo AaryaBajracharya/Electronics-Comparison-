@@ -1,0 +1,19 @@
+{
+  "id": "acer-swift-x14-u7-4050-32-1tb",
+  "brand": "Acer",
+  "model": "Swift X 14",
+  "category": "creator",
+  "price_npr": 194500,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Steel Gray", "color_families": ["gray"] },
+  "processor": { "brand": "Intel", "family": "Core Ultra", "tier": 7, "model": "Core Ultra 7 155H", "cores": 16, "threads": 22, "single_core_score": 88, "multi_core_score": 83 },
+  "graphics": { "type": "dedicated", "brand": "NVIDIA", "model": "GeForce RTX 4050 Laptop GPU", "vram_gb": 6, "tgp_w": 50, "configured_performance_score": 59 },
+  "memory": { "installed_gb": 32, "type": "LPDDR5X", "upgradeable": false },
+  "storage": { "total_gb": 1000, "type": "NVMe SSD" },
+  "display": { "size_inches": 14.5, "panel_type": "OLED", "resolution": "2880x1800", "refresh_rate_hz": 120, "brightness_nits": 500, "dci_p3_percent": 100 },
+  "battery": { "capacity_wh": 76, "measured_runtime_minutes": 610 },
+  "design": { "weight_kg": 1.55 },
+  "ports": { "usb_a": 2, "usb_c": 2, "thunderbolt": true, "hdmi": "2.1" },
+  "features": ["high color accuracy", "fingerprint reader"]
+}

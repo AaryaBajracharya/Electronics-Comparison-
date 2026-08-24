@@ -1,0 +1,19 @@
+{
+  "id": "lenovo-ideapad-pro-5-u5-16-512",
+  "brand": "Lenovo",
+  "model": "IdeaPad Pro 5 14",
+  "category": "thin-and-light",
+  "price_npr": 169999,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Arctic Grey", "color_families": ["gray"] },
+  "processor": { "brand": "Intel", "family": "Core Ultra", "tier": 5, "model": "Core Ultra 5 125H", "cores": 14, "threads": 18 },
+  "graphics": { "type": "integrated", "brand": "Intel", "model": "Arc Graphics", "configured_performance_score": 34 },
+  "memory": { "installed_gb": 16, "type": "LPDDR5X", "upgradeable": false },
+  "storage": { "total_gb": 512, "type": "NVMe SSD" },
+  "display": { "size_inches": 14, "panel_type": "OLED", "resolution": "2880x1800", "refresh_rate_hz": 120, "brightness_nits": 400, "dci_p3_percent": 100 },
+  "battery": { "capacity_wh": 84, "measured_runtime_minutes": 690 },
+  "design": { "weight_kg": 1.46 },
+  "ports": { "usb_a": 2, "usb_c": 2, "usb_c_power_delivery": true, "usb_c_display_output": true, "hdmi": "2.1" },
+  "features": ["fingerprint reader", "high color accuracy"]
+}

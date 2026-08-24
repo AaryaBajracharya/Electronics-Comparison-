@@ -1,0 +1,19 @@
+{
+  "id": "msi-creator-m16-u7-4060-32-2tb",
+  "brand": "MSI",
+  "model": "Creator M16 HX",
+  "category": "creator",
+  "price_npr": 219999,
+  "in_stock": true,
+  "image_url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+  "appearance": { "manufacturer_color": "Cosmos Gray", "color_families": ["gray"] },
+  "processor": { "brand": "Intel", "family": "Core Ultra", "tier": 7, "model": "Core Ultra 7 155H", "cores": 16, "threads": 22, "single_core_score": 88, "multi_core_score": 83 },
+  "graphics": { "type": "dedicated", "brand": "NVIDIA", "model": "GeForce RTX 4060 Laptop GPU", "vram_gb": 8, "tgp_w": 80, "configured_performance_score": 75 },
+  "memory": { "installed_gb": 32, "type": "DDR5", "installed_modules": 2, "total_slots": 2, "upgradeable": true },
+  "storage": { "total_gb": 2000, "type": "NVMe SSD", "total_slots": 2, "upgradeable": true },
+  "display": { "size_inches": 16, "panel_type": "IPS", "resolution": "2560x1600", "refresh_rate_hz": 165, "brightness_nits": 500, "dci_p3_percent": 100 },
+  "battery": { "capacity_wh": 65, "measured_runtime_minutes": 330 },
+  "design": { "weight_kg": 2.26 },
+  "ports": { "usb_a": 2, "usb_c": 2, "usb_c_display_output": true, "hdmi": "2.1", "sd_card_reader": "full-size" },
+  "features": ["SD card reader", "high color accuracy", "white backlit keyboard"]
+}
